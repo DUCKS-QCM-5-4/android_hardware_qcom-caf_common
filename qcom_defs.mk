@@ -20,6 +20,12 @@ UM_4_19_FAMILY := $(UM_4_19_FAMILY) $(UM_4_9_FAMILY)
 UM_4_9_FAMILY :=
 endif
 
+ifeq ($(TARGET_KERNEL_VERSION),5.4)
+# UM 4.14 upgraded to UM 5.4
+UM_5_4_FAMILY := $(UM_5_4_FAMILY) $(UM_4_14_FAMILY)
+UM_4_14_FAMILY :=
+endif
+
 ifeq ($(TARGET_KERNEL_VERSION),6.6)
 # UM 5.10 upgraded to UM 6.6
 UM_6_6_FAMILY := $(UM_6_6_FAMILY) $(UM_5_10_FAMILY)

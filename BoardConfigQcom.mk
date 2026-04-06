@@ -303,6 +303,14 @@ ifneq ($(filter $(UM_4_19_FAMILY),$(TARGET_BOARD_PLATFORM)),)
 endif
 endif
 
+# Enable TARGET_NO_CAMERA_CUSTOM_FORMAT and USE_LEGACY_BUFFER_ALIGNMENT on sm8150/msmnile devices with kernel 5.4
+ifneq ($(filter sm8150 msmnile,$(TARGET_BOARD_PLATFORM)),)
+ifneq ($(filter $(UM_5_4_FAMILY),$(TARGET_BOARD_PLATFORM)),)
+    SOONG_CONFIG_qtidisplay_target_no_camera_custom_format := true
+    SOONG_CONFIG_qtidisplay_target_uses_legacy_buffer_alignment := true
+endif
+endif
+
 # Select AR variant of A-HAL dependencies
 ifneq ($(filter $(UM_5_10_FAMILY) $(UM_5_15_FAMILY) $(UM_6_1_FAMILY) $(UM_6_6_FAMILY) $(UM_6_12_FAMILY),$(TARGET_BOARD_PLATFORM)),)
     TARGET_USES_QCOM_AUDIO_AR ?= true
